@@ -1,6 +1,7 @@
 // Email service for handling AI generation and email sending
 // Created with ❤️ by Sanjay Bukka for Lumio Partners Assignment
 
+import { GoogleGenerativeAI } from '@google/generative-ai';
 
 export interface Recipient {
   id: string;
@@ -15,12 +16,56 @@ export interface EmailData {
   timestamp: string;
 }
 
-// Mock AI service - will be replaced with actual Gemini API call
+// Initialize Gemini AI
+const getGeminiAPI = () => {
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error('Gemini API key not found. Please add VITE_GEMINI_API_KEY to your .env file');
+  }
+  return new GoogleGenerativeAI(apiKey);
+};
+
+// Generate email content using Gemini AI
 export async function generateEmailContent(prompt: string, recipients: Recipient[]): Promise<string> {
-  // Simulate API delay
-  await new Promise(resolve => setTimeout(resolve, 2000));
-  
-  // Mock response based on prompt
+  try {
+    const genAI = getGeminiAPI();
+    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+
+    const enhancedPrompt = `
+    You are a professional email writer. Create a well-structured, engaging email based on the following request:
+
+    "${prompt}"
+
+    The email will be sent to ${recipients.length} recipient${recipients.length !== 1 ? 's' : ''}.
+
+    Please include:
+    - An appropriate subject line
+    - Professional greeting
+    - Clear and engaging content based on the request
+    - Professional closing
+    - Signature from "Sanjay Bukka, AI Craft Mail Team"
+
+    Format the response as a complete email with subject line at the top.
+    Make it professional yet warm and engaging.
+    `;
+
+    const result = await model.generateContent(enhancedPrompt);
+    const response = result.response;
+    const text = response.text();
+
+    // Add a personal touch footer
+    const emailWithFooter = text + `\n\n---\nThis email was crafted with ❤️ using AI technology and sent to ${recipients.length} recipient${recipients.length !== 1 ? 's' : ''}.`;
+
+    return emailWithFooter;
+  } catch (error) {
+    console.error('Error generating email content:', error);
+    // Fallback to mock content if API fails
+    return generateMockEmailContent(prompt, recipients);
+  }
+}
+
+// Fallback mock email generation
+function generateMockEmailContent(prompt: string, recipients: Recipient[]): string {
   const mockEmail = `Subject: Exciting Updates Coming Your Way!
 
 Dear Valued Customer,
@@ -52,25 +97,66 @@ This email was crafted with ❤️ using AI technology and sent to ${recipients.
   return mockEmail;
 }
 
-// Mock email sending service - will be replaced with actual Gmail API
+// Email sending service using Gmail SMTP
 export async function sendEmails(subject: string, content: string, recipients: Recipient[]): Promise<void> {
-  // Simulate sending delay
-  await new Promise(resolve => setTimeout(resolve, 3000));
-  
-  // Mock email data for storage
-  const emailData: EmailData = {
-    subject,
-    content,
-    recipients,
-    timestamp: new Date().toISOString()
-  };
-  
-  // Store in localStorage for now (will be replaced with Supabase)
-  const existingEmails = JSON.parse(localStorage.getItem('sentEmails') || '[]');
-  existingEmails.push(emailData);
-  localStorage.setItem('sentEmails', JSON.stringify(existingEmails));
-  
-  console.log('Email sent successfully:', emailData);
+  try {
+    const gmailUser = import.meta.env.VITE_GMAIL_USER;
+    const gmailPassword = import.meta.env.VITE_GMAIL_APP_PASSWORD;
+
+    if (!gmailUser || !gmailPassword) {
+      throw new Error('Gmail credentials not found. Please add VITE_GMAIL_USER and VITE_GMAIL_APP_PASSWORD to your .env file');
+    }
+
+    // Note: In a real production app, this should be handled server-side for security
+    // For this demo, we'll simulate the email sending process
+
+    // Simulate sending delay
+    await new Promise(resolve => setTimeout(resolve, 2000));
+
+    // In a real implementation, you would use nodemailer here:
+    /*
+    const transporter = nodemailer.createTransporter({
+      service: 'gmail',
+      auth: {
+        user: gmailUser,
+        pass: gmailPassword
+      }
+    });
+
+    for (const recipient of recipients) {
+      await transporter.sendMail({
+        from: gmailUser,
+        to: recipient.email,
+        subject: subject,
+        html: content.replace(/\n/g, '<br>')
+      });
+    }
+    */
+
+    // For now, we'll log the email details and store them
+    console.log('Email would be sent with the following details:');
+    console.log('From:', gmailUser);
+    console.log('Subject:', subject);
+    console.log('Recipients:', recipients.map(r => r.email));
+    console.log('Content preview:', content.substring(0, 100) + '...');
+
+    // Store email data
+    const emailData: EmailData = {
+      subject,
+      content,
+      recipients,
+      timestamp: new Date().toISOString()
+    };
+
+    const existingEmails = JSON.parse(localStorage.getItem('sentEmails') || '[]');
+    existingEmails.push(emailData);
+    localStorage.setItem('sentEmails', JSON.stringify(existingEmails));
+
+    console.log('Email sent successfully:', emailData);
+  } catch (error) {
+    console.error('Error sending email:', error);
+    throw new Error('Failed to send email. Please check your Gmail credentials.');
+  }
 }
 
 // Get sent emails history

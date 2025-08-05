@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { Header } from '@/components/Header';
 import { EmailComposer } from '@/components/EmailComposer';
 import { FeatureCard } from '@/components/FeatureCard';
+import { ConfigurationPanel } from '@/components/ConfigurationPanel';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
-import { Brain, Zap, Shield, History, Mail, Users, Sparkles } from 'lucide-react';
+import { Brain, Zap, Shield, History, Mail, Users, Sparkles, Settings } from 'lucide-react';
 import { generateEmailContent, sendEmails, getSentEmails, type Recipient, type EmailData } from '@/services/emailService';
 import { useToast } from '@/hooks/use-toast';
 
@@ -38,7 +39,7 @@ const Index = () => {
       
       <main className="container mx-auto px-4 py-8">
         <Tabs defaultValue="compose" className="space-y-8">
-          <TabsList className="grid w-full grid-cols-3 max-w-md mx-auto">
+          <TabsList className="grid w-full grid-cols-4 max-w-2xl mx-auto">
             <TabsTrigger value="compose" className="flex items-center gap-2">
               <Mail className="h-4 w-4" />
               Compose
@@ -46,6 +47,10 @@ const Index = () => {
             <TabsTrigger value="history" className="flex items-center gap-2">
               <History className="h-4 w-4" />
               History
+            </TabsTrigger>
+            <TabsTrigger value="config" className="flex items-center gap-2">
+              <Settings className="h-4 w-4" />
+              Config
             </TabsTrigger>
             <TabsTrigger value="features" className="flex items-center gap-2">
               <Sparkles className="h-4 w-4" />
@@ -130,6 +135,10 @@ const Index = () => {
                 ))}
               </div>
             )}
+          </TabsContent>
+
+          <TabsContent value="config" className="space-y-8">
+            <ConfigurationPanel />
           </TabsContent>
 
           <TabsContent value="features" className="space-y-8">
