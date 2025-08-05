@@ -23,12 +23,7 @@ export function Header() {
             </div>
           </div>
           
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground bg-peach/20 px-3 py-1.5 rounded-full">
-              <Sparkles className="h-4 w-4 text-primary animate-bounce-subtle" />
-              <span className="font-medium">Powered by AI</span>
-            </div>
-          </div>
+
         </div>
       </div>
     </header>

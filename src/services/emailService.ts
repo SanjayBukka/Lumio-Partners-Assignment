@@ -97,50 +97,31 @@ This email was crafted with ❤️ using AI technology and sent to ${recipients.
   return mockEmail;
 }
 
-// Email sending service using Gmail SMTP
+// Email sending service using backend server
 export async function sendEmails(subject: string, content: string, recipients: Recipient[]): Promise<void> {
   try {
-    const gmailUser = import.meta.env.VITE_GMAIL_USER;
-    const gmailPassword = import.meta.env.VITE_GMAIL_APP_PASSWORD;
-
-    if (!gmailUser || !gmailPassword) {
-      throw new Error('Gmail credentials not found. Please add VITE_GMAIL_USER and VITE_GMAIL_APP_PASSWORD to your .env file');
-    }
-
-    // Note: In a real production app, this should be handled server-side for security
-    // For this demo, we'll simulate the email sending process
-
-    // Simulate sending delay
-    await new Promise(resolve => setTimeout(resolve, 2000));
-
-    // In a real implementation, you would use nodemailer here:
-    /*
-    const transporter = nodemailer.createTransporter({
-      service: 'gmail',
-      auth: {
-        user: gmailUser,
-        pass: gmailPassword
-      }
+    // Call the backend server to send emails
+    const response = await fetch('http://localhost:3001/api/send-email', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        subject,
+        content,
+        recipients
+      })
     });
 
-    for (const recipient of recipients) {
-      await transporter.sendMail({
-        from: gmailUser,
-        to: recipient.email,
-        subject: subject,
-        html: content.replace(/\n/g, '<br>')
-      });
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error || 'Failed to send email');
     }
-    */
 
-    // For now, we'll log the email details and store them
-    console.log('Email would be sent with the following details:');
-    console.log('From:', gmailUser);
-    console.log('Subject:', subject);
-    console.log('Recipients:', recipients.map(r => r.email));
-    console.log('Content preview:', content.substring(0, 100) + '...');
+    const result = await response.json();
+    console.log('Email sent successfully:', result);
 
-    // Store email data
+    // Store email data locally for history
     const emailData: EmailData = {
       subject,
       content,
@@ -152,10 +133,33 @@ export async function sendEmails(subject: string, content: string, recipients: R
     existingEmails.push(emailData);
     localStorage.setItem('sentEmails', JSON.stringify(existingEmails));
 
-    console.log('Email sent successfully:', emailData);
   } catch (error) {
     console.error('Error sending email:', error);
-    throw new Error('Failed to send email. Please check your Gmail credentials.');
+
+    // If server is not running, fall back to simulation
+    if (error instanceof TypeError && error.message.includes('fetch')) {
+      console.warn('Email server not running, simulating email send...');
+
+      // Simulate sending delay
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      // Store email data locally
+      const emailData: EmailData = {
+        subject,
+        content,
+        recipients,
+        timestamp: new Date().toISOString()
+      };
+
+      const existingEmails = JSON.parse(localStorage.getItem('sentEmails') || '[]');
+      existingEmails.push(emailData);
+      localStorage.setItem('sentEmails', JSON.stringify(existingEmails));
+
+      console.log('Email simulated successfully (server not running)');
+      return;
+    }
+
+    throw new Error('Failed to send email. Please check your server and credentials.');
   }
 }
 
