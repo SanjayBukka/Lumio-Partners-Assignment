@@ -1,73 +1,86 @@
-# Welcome to your Lovable project
+# AI Craft Mail - Lumio Partners Assignment
 
-## Project info
+## Project Overview
 
-**URL**: https://lovable.dev/projects/529843fc-974b-41ef-87a2-cc7afeee0c3a
+This is an AI-powered email generation and sending application built with love ❤️ for the Lumio Partners assignment. The application allows users to generate personalized emails using AI and send them to multiple recipients.
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+- 🤖 AI-powered email content generation
+- 📧 Bulk email sending capabilities
+- 👥 Recipient management
+- 📊 Email history tracking
+- 🎨 Beautiful, responsive UI with warm color themes
+- ⚡ Real-time email composition and preview
 
-**Use Lovable**
+## Getting Started
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/529843fc-974b-41ef-87a2-cc7afeee0c3a) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+To run this project locally, follow these steps:
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# Step 1: Clone the repository
+git clone https://github.com/SanjayBukka/Lumio-Partners-Assignment.git
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Step 2: Navigate to the project directory
+cd Lumio-Partners-Assignment/ai-craft-mail
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Step 3: Install the necessary dependencies
+npm install
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Step 4: Start the development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Development
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+You can edit this code using any preferred IDE. The project uses modern development tools and hot reloading for a smooth development experience.
 
-**Use GitHub Codespaces**
+## Technologies Used
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+This project is built with modern web technologies:
 
-## What technologies are used for this project?
+- **Vite** - Fast build tool and development server
+- **TypeScript** - Type-safe JavaScript
+- **React** - UI library for building interactive interfaces
+- **shadcn/ui** - Beautiful and accessible UI components
+- **Tailwind CSS** - Utility-first CSS framework
+- **Lucide React** - Beautiful icons
+- **React Hook Form** - Form handling and validation
 
-This project is built with:
+## Project Structure
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```
+ai-craft-mail/
+├── src/
+│   ├── components/          # Reusable UI components
+│   │   ├── ui/             # shadcn/ui components
+│   │   ├── EmailComposer.tsx
+│   │   ├── Header.tsx
+│   │   └── FeatureCard.tsx
+│   ├── pages/              # Page components
+│   ├── services/           # API and business logic
+│   │   └── emailService.ts
+│   ├── hooks/              # Custom React hooks
+│   └── lib/                # Utility functions
+├── public/                 # Static assets
+└── ...config files
+```
 
-## How can I deploy this project?
+## Assignment Details
 
-Simply open [Lovable](https://lovable.dev/projects/529843fc-974b-41ef-87a2-cc7afeee0c3a) and click on Share -> Publish.
+This project was created as part of the Lumio Partners technical assessment, demonstrating:
 
-## Can I connect a custom domain to my Lovable project?
+- Modern React development practices
+- TypeScript implementation
+- Component-based architecture
+- Responsive design principles
+- AI integration concepts
+- Email handling workflows
 
-Yes, you can!
+## Author
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+Created with ❤️ by Sanjay Bukka for Lumio Partners
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+## License
+
+This project is part of a technical assessment and is not intended for commercial use.

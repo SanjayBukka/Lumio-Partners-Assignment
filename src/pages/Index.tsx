@@ -192,6 +192,19 @@ const Index = () => {
           </TabsContent>
         </Tabs>
       </main>
+
+      <footer className="border-t border-border/50 bg-card/80 backdrop-blur-sm mt-16">
+        <div className="container mx-auto px-4 py-6">
+          <div className="text-center space-y-2">
+            <p className="text-sm text-muted-foreground">
+              Created with ❤️ by <span className="font-semibold text-primary">Sanjay Bukka</span> for Lumio Partners Assignment
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Built with React, TypeScript, and modern web technologies
+            </p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };

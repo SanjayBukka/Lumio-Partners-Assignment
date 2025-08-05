@@ -1,5 +1,6 @@
 // Email service for handling AI generation and email sending
-// This will be replaced with Supabase edge functions for production
+// Created with ❤️ by Sanjay Bukka for Lumio Partners Assignment
+
 
 export interface Recipient {
   id: string;
@@ -40,12 +41,13 @@ ${prompt.includes('meeting') || prompt.includes('schedule') ? 'We would love to 
 Thank you for being part of our community. We look forward to continuing our journey together.
 
 Best regards,
-The AI Craft Mail Team
+Sanjay Bukka
+AI Craft Mail Team
 
 P.S. ${prompt.includes('feedback') ? 'We would love to hear your thoughts and feedback!' : 'Stay tuned for more exciting updates coming soon!'}
 
 ---
-This email was generated using AI technology and sent to ${recipients.length} recipient${recipients.length !== 1 ? 's' : ''}.`;
+This email was crafted with ❤️ using AI technology and sent to ${recipients.length} recipient${recipients.length !== 1 ? 's' : ''}.`;
 
   return mockEmail;
 }

@@ -18,7 +18,7 @@ export function Header() {
                 AI Craft Mail
               </h1>
               <p className="text-sm text-muted-foreground">
-                Intelligent Email Generation & Sending
+                Made with ❤️ for Lumio Partners
               </p>
             </div>
           </div>
